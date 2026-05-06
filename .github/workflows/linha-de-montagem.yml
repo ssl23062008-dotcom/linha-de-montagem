@@ -1,6 +1,16 @@
 name: linha de montagem
-on: push: branches: [main]
+on: 
+ push: 
+   branches: [main]
+   
 jobs: 
-build_e_teste: runs-on: ubuntu_latest
-steps
--name: 1. Pegar o chassi
+ build_e_teste: 
+   runs-on: ubuntu_latest
+   
+steps:
+ -name: 1. Pegar o chassi de carro (codigo-fonte)
+  use: actions/checkout@v3
+ -nome: 2, Estação de Build (Montagem)
+ run: echo "construindo o projeto... Verificando se todas as peças se encaixam!"
+ -name: 3, Estação de Teste (Controle de Qualidade)
+ run: echo "Rodando os testes automatizado... Verificando se a porta abre e fecha!"
